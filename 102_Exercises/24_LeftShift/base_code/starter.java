@@ -16,29 +16,49 @@ class starter {
 
 		System.out.println("---------------------------------------------");
 		printArray(tvChars);
+		System.out.println();
 		System.out.println("---------------------------------------------");
 		leftShift(tvChars);
 		printArray(tvChars);
+		System.out.println();
 		System.out.println("---------------------------------------------");
 
-		/*
+		
 		printArray(tvChars);
+		System.out.println();
 		System.out.println("---------------------------------------------");
 		leftShift(tvChars, 5);
 		printArray(tvChars);
+		System.out.println();
 		System.out.println("---------------------------------------------");
-		*/
+		
 	}
 
 	public static void printArray(String[] arr){
+	for(int i = 0; i < arr.length; i++){
+		System.out.print(arr[i]+" ");
+	}
 
 	}
 
 	public static void leftShift(String [] arr){
-
+		String last = arr[0];
+		for(int i = 0; i < arr.length-1; i++){
+			arr[i] = arr[i+1];
+		}
+		arr[arr.length-1] = last;
 	}
 
 	public static void leftShift(String [] arr, int num){
-
+		String last = "";
+		int count = 0;
+		while(count<num){
+		last = arr[0];
+		for(int i = 0; i < arr.length-1; i++){
+			arr[i] = arr[i+1];
+		}
+		arr[arr.length-1] = last;
+		count++;
+		}
 	}
 }
