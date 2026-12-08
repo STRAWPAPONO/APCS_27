@@ -8,9 +8,10 @@ import java.io.*;
 
 class starter {
 	public static void main(String args[]) throws FileNotFoundException {
+		int numofwords = 0;
 		Scanner sc = new Scanner(System.in);
 		System.out.println("Please enter the file name of one of the text files in the \'books\' folder: (Ex: test.txt)");
-		String textFile = sc.nextLine();		// This is one of the files in the 'books' folder. It MUST exist.
+		String textFile = sc.nextLine();	// This is one of the files in the 'books' folder. It MUST exist.
 		String[] arr = fillArray(textFile);		// Uses the fillArray method that has been built below. This fills the array 'arr' with each word individually in the text file.
 		System.out.println();
 
@@ -30,7 +31,39 @@ class starter {
 			System.out.println("7. Most common word (common)");
 			String choice = sc.nextLine();
 			System.out.println();
-
+			if(choice.equalsIgnoreCase("file")){
+				System.out.println(textFile);
+			}
+			else if(choice.equalsIgnoreCase("print")){
+				printsArray(arr);
+			}
+			else if(choice.equalsIgnoreCase("printBack")){
+				printsArrayBack(arr);
+			}
+			else if(choice.equalsIgnoreCase("printnum")){
+				System.out.println("How many words of the text would you like to print");
+				numofwords = sc.nextInt();
+				printsNumber(arr,numofwords);
+				
+			}
+			else if(choice.equalsIgnoreCase("change")){
+				System.out.println("What is the file name of the text? (Ex. joe.txt)");
+				textFile = sc.nextLine();
+				arr = fillArray(textFile);
+			}
+			else if(choice.equalsIgnoreCase("check")){
+				System.out.println("What word/phrase would you like to check?");
+				String checkedword = sc.nextLine();
+				int repeat = checksArray(arr, checkedword);
+				System.out.println("There are "+repeat+" many \""+checkedword+"\" in "+textFile);
+			}
+			else if(choice.equalsIgnoreCase("common")){
+				String commonword = mostCommon(arr);
+				System.out.println("The most common word in the text is: "+commonword);
+			}
+			else{
+				System.out.println("Invalid Input");
+			}
 			// Your code goes here.
 
 			System.out.println("----------");
@@ -42,7 +75,9 @@ class starter {
 		The printsArray method prints the entire array given.
 	*/
 	public static void printsArray(String[] arr){
-
+		for(int i = 0; i < arr.length; i++){
+			System.out.print(arr[i]+" ");
+		}
 	}
 
 
@@ -50,7 +85,18 @@ class starter {
 		The printsArrayBack method prints the entire array given in opposite order.
 	*/
 	public static void printsArrayBack(String[] arr){
-
+		int front = 0;
+		int back = arr.length-1;
+		while(front<back){
+			String k = arr[front];
+			arr[front] = arr[back];
+			arr[back] = k;
+			front++;
+			back--;
+		}
+		for(int i = 0; i < arr.length; i++){
+			System.out.print(arr[i]+" ");
+		}
 	}
 
 
@@ -60,6 +106,13 @@ class starter {
 			This should immediately end the method.
 	*/
 	public static void printsNumber(String[] arr, int num){
+		if(num > arr.length || num<0){
+			System.out.println("Number out of bounds. Try Again.");
+			return;
+		}
+		for(int i = 9; i < num; i++){
+			System.out.println(arr[i]+" ");
+		}
 
 	}
 
@@ -69,9 +122,15 @@ class starter {
 		It counts the number of occurences that the given String shows up.
 		The count is returned to the call.
 	*/
-	public static int checksArray(String[] arr, String check){
-
-		return 0;	// Dummy value, delete when needed.
+	public static int checksArray(String[] arr, String word){
+		int repeat = 0;
+		for(int i = 0; i < arr.length; i++){
+			if(arr[i].equalsIgnoreCase(word)){
+				repeat++;
+			}
+		}
+		return repeat;
+	// Dummy value, delete when needed.
 	}
 
 
@@ -82,8 +141,16 @@ class starter {
 		Do this one last!
 	*/
 	public static String mostCommon(String[] arr){
-
-		return "";	// Dummy value, delete when needed.
+		String mostcommon = arr[0];
+		int numberoftimes = 0;
+		for(int i = 0; i < arr.length; i++){
+			int currentnumber = checksArray(arr, arr[i]);
+			if(currentnumber > numberoftimes){
+				numberoftimes = currentnumber;
+				mostcommon = arr[i];
+			}
+		}
+		return mostcommon;	// Dummy value, delete when needed.
 	}
 
 
