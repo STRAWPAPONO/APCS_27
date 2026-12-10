@@ -29,6 +29,32 @@ class starter {
 
 		/* ----------------------------------------------------------------------------------------- */
 		// Start here, use the array passwords
+        int numberofstrength = 0;
+        int strength0 = 0;
+        int strength1 = 0;
+        int strength2 = 0;
+        int strength3 = 0;
+        for(int i1 = 0; i1 < passwords.length; i1++){
+            String word = passwords[i1]+" ";
+            if((((word.indexOf(" "))>=8))&&((word.contains("!")||word.contains("@")||word.contains("#")||word.contains("$")||word.contains("%")||word.contains("^")||word.contains("&")||word.contains("*")))){
+                strength3++;
+            }
+            else if((word.indexOf(" "))>=8){
+                strength1++;
+            }
+            else if((word.contains("!")||word.contains("@")||word.contains("#")||word.contains("$")||word.contains("%")||word.contains("^")||word.contains("&")||word.contains("*"))){
+                strength2++;
+            }
+            else{
+                strength0++;
+            }
+
+        }
+        System.out.println("Number of Strength Level 0 passwords: "+strength0);
+        System.out.println("Number of Strength Level 1 passwords: "+strength1);
+        System.out.println("Number of Strenght Level 2 passwords: "+strength2);
+        System.out.println("Number of Strength Level 3 passwords: "+strength3);
+        
 
 		
 	}
